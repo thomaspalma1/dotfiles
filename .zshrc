@@ -33,7 +33,13 @@ alias cgh="cd $HOME/Documentos/GitHub"   # Go to the GitHub projects folder
 # alias gh='cd ~/Documentos/GitHub && ls'
 
 # Replacements for standard commands
-alias cat='batcat --paging=never --style=plain'   # cat through bat, without pager or decorations
+# cat through bat, without pager or decorations. Debian and Ubuntu name the
+# command batcat; other distributions, such as Fedora, name it bat.
+if command -v batcat >/dev/null 2>&1; then
+  alias cat='batcat --paging=never --style=plain'
+elif command -v bat >/dev/null 2>&1; then
+  alias cat='bat --paging=never --style=plain'
+fi
 alias diff='git --no-pager diff HEAD'             # Uncommitted changes (staged and unstaged) in the current repo
 
 # Shortcuts
