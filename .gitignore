@@ -18,6 +18,7 @@ logs/
 .env.*
 *.secret
 secrets/
+.zshrc.local
 
 # SSH private keys
 .ssh/*
